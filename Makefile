@@ -1,5 +1,8 @@
 # https://hub.docker.com/r/helmunittest/helm-unittest/tags/
-HELM_UNITTEST_IMAGE ?= docker.io/helmunittest/helm-unittest:3.14.4-0.5.0
+HELM_UNITTEST_REPO ?= docker.io/helmunittest/helm-unittest
+HELM_UNITTEST_HELM3 ?= $(HELM_UNITTEST_REPO):3.21.0-1.0.3
+HELM_UNITTEST_HELM4 ?= $(HELM_UNITTEST_REPO):4.3.2-1.3.0
+HELM_UNITTEST_LATEST ?= $(HELM_UNITTEST_REPO):latest
 HELM_DOCS_IMAGE ?= docker.io/jnorwood/helm-docs:latest
 
 PWD=$(shell pwd)
@@ -19,8 +22,11 @@ helm-lint: ## Runs helm lint against the chart
 	helm lint .
 
 .PHONY: helm-unittest
-helm-unittest: ## Runs the helm unit tests
-	podman run $(PODMAN_ARGS) -v $(PWD):/apps:rw $(HELM_UNITTEST_IMAGE) .
+helm-unittest: ## Runs the helm unit tests against helm-3, helm-4 and latest
+	@for image in $(HELM_UNITTEST_HELM3) $(HELM_UNITTEST_HELM4) $(HELM_UNITTEST_LATEST); do \
+		echo "=== Testing with $${image} ==="; \
+		podman run $(PODMAN_ARGS) -v $(PWD):/apps:rw $${image} . ; \
+	done
 
 .PHONY: helm-docs
 helm-docs: ## Generates README.md from values.yaml

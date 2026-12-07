@@ -11,17 +11,16 @@ permissions: read-all # zizmor: ignore[excessive-permissions]
 on: [push, pull_request]
 
 jobs:
-  build:
-    name: Run helm lint over the chart
+  helm-unittest:
+    name: Run helm unit tests
     # It has to be 24.04 because -latest has a podman version that is too old
     runs-on: ubuntu-24.04
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Run make helmlint
+      - name: Run helm unittest
         run: |
           make helm-unittest
