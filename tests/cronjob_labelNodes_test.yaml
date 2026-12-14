@@ -63,3 +63,11 @@ tests:
       - matchRegex:
           path: spec.jobTemplate.spec.template.spec.containers[0].command[2]
           pattern: LABELED_COUNT=
+
+  - it: Should not render in standalone MCG mode
+    set:
+      odf:
+        mcgStandalone: true
+    asserts:
+      - hasDocuments:
+          count: 0

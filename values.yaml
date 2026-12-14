@@ -7,6 +7,13 @@ odf:
   serviceUrl: "http://rook-ceph-rgw-ocs-storagecluster-cephobjectstore.openshift-storage.svc.cluster.local"
   externalUrl: "https://s3-rgw-openshift-storage"
   enable_mirroring: false
+  # -- Deploy only the standalone Multicloud Object Gateway (NooBaa), without
+  # Ceph: no OSDs, monitors, RGW or node labeling. Fits single-node clusters.
+  # Requires objectStorage.enable: true.
+  mcgStandalone: false
+  # -- StorageClass for the NooBaa DB volume in standalone MCG mode. Empty
+  # leaves the choice to the ODF operator.
+  noobaaDbStorageClassName: ""
   mon:
     requests:
        cpu: 1

@@ -56,6 +56,14 @@ tests:
           path: spec.metadataPool.failureDomain
           value: host
 
+  - it: Should output nothing in standalone MCG mode
+    set:
+      odf:
+        mcgStandalone: true
+    asserts:
+      - hasDocuments:
+          count: 0
+
   - it: Should output custom resource request limits
     set:
       objectStorage:

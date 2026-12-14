@@ -1,4 +1,4 @@
-{{- if .Values.objectStorage.enable -}}
+{{- if and .Values.objectStorage.enable (not .Values.odf.mcgStandalone) -}}
 apiVersion: ceph.rook.io/v1
 kind: CephObjectStore
 metadata:

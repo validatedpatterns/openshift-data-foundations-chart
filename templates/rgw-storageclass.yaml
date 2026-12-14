@@ -1,4 +1,4 @@
-{{- if .Values.objectStorage.enable -}}
+{{- if and .Values.objectStorage.enable (not .Values.odf.mcgStandalone) -}}
 kind: StorageClass
 apiVersion: storage.k8s.io/v1
 metadata:

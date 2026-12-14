@@ -1,3 +1,4 @@
+{{- if not .Values.odf.mcgStandalone -}}
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -13,3 +14,4 @@ spec:
   template:
     spec:
       {{- include "odf.labelStorageNodes.podSpec" . | nindent 6 }}
+{{- end }}

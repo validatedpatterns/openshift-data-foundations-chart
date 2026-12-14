@@ -27,3 +27,15 @@ tests:
           count: 2
       - notMatchRegexRaw:
           pattern: openshift-storage\.noobaa\.io
+
+  - it: Should render only the NooBaa StorageClass in standalone MCG mode
+    set:
+      odf:
+        mcgStandalone: true
+    asserts:
+      - hasDocuments:
+          count: 1
+      - containsDocument:
+          kind: StorageClass
+          apiVersion: storage.k8s.io/v1
+          name: openshift-storage.noobaa.io

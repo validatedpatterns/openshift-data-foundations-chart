@@ -1,4 +1,4 @@
-{{- if .Values.waitForMcp.enabled }}
+{{- if and .Values.waitForMcp.enabled (not .Values.odf.mcgStandalone) }}
 apiVersion: batch/v1
 kind: Job
 metadata:
