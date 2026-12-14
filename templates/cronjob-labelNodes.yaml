@@ -1,3 +1,4 @@
+{{- if not .Values.odf.mcgStandalone -}}
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -18,3 +19,4 @@ spec:
       template:
         spec:
           {{- include "odf.labelStorageNodes.podSpec" . | nindent 10 }}
+{{- end }}

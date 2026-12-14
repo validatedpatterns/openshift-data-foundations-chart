@@ -77,6 +77,7 @@ default failure domain for objectStorage.
 | objectStorage.resources.requests.memory | string | `"4Gi"` |  |
 | odf.enable_mirroring | bool | `false` |  |
 | odf.externalUrl | string | `"https://s3-rgw-openshift-storage"` |  |
+| odf.mcgStandalone | bool | `false` | Deploy only the standalone Multicloud Object Gateway (NooBaa), without Ceph: no OSDs, monitors, RGW or node labeling. Fits single-node clusters. Requires objectStorage.enable: true. |
 | odf.mds.requests.cpu | int | `3` |  |
 | odf.mds.requests.memory | string | `"8Gi"` |  |
 | odf.mgr.requests.cpu | int | `1` |  |
@@ -84,6 +85,7 @@ default failure domain for objectStorage.
 | odf.mon.requests.cpu | int | `1` |  |
 | odf.mon.requests.memory | string | `"2Gi"` |  |
 | odf.namespace | string | `"openshift-storage"` |  |
+| odf.noobaaDbStorageClassName | string | `""` | StorageClass for the NooBaa DB volume in standalone MCG mode. Empty leaves the choice to the ODF operator. |
 | odf.noobaacore.requests.cpu | int | `1` |  |
 | odf.noobaacore.requests.memory | string | `"4Gi"` |  |
 | odf.noobaadb.requests.cpu | int | `1` |  |

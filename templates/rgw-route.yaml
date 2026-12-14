@@ -1,4 +1,4 @@
-{{- if .Values.objectStorage.enable -}}
+{{- if and .Values.objectStorage.enable (not .Values.odf.mcgStandalone) -}}
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:

@@ -1,0 +1,36 @@
+suite: Test node-labeling RBAC
+templates:
+  - templates/rbac/serviceAccount.yaml
+  - templates/rbac/role.yaml
+  - templates/rbac/rolebinding.yaml
+release:
+  name: release-test
+tests:
+  - it: Should render the ServiceAccount, ClusterRoles and ClusterRoleBindings with default values
+    asserts:
+      - containsDocument:
+          kind: ServiceAccount
+          apiVersion: v1
+          name: odf-node-label-sa
+          namespace: openshift-storage
+        template: templates/rbac/serviceAccount.yaml
+      - containsDocument:
+          kind: ClusterRole
+          apiVersion: rbac.authorization.k8s.io/v1
+          name: label-storage-nodes
+        template: templates/rbac/role.yaml
+        documentIndex: 0
+      - containsDocument:
+          kind: ClusterRoleBinding
+          apiVersion: rbac.authorization.k8s.io/v1
+          name: label-storage-nodes
+        template: templates/rbac/rolebinding.yaml
+        documentIndex: 0
+
+  - it: Should not render in standalone MCG mode
+    set:
+      odf:
+        mcgStandalone: true
+    asserts:
+      - hasDocuments:
+          count: 0

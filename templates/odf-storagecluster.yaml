@@ -1,3 +1,6 @@
+{{- if and .Values.odf.mcgStandalone (not .Values.objectStorage.enable) -}}
+{{- fail "odf.mcgStandalone requires objectStorage.enable: true (the standalone MCG provides the object storage)" -}}
+{{- end -}}
 apiVersion: ocs.openshift.io/v1
 kind: StorageCluster
 metadata:
@@ -8,11 +11,18 @@ spec:
   mirroring:
     enabled: true
 {{- end }}
-{{- if not .Values.objectStorage.enable }}
+{{- if .Values.odf.mcgStandalone }}
+  multiCloudGateway:
+    reconcileStrategy: standalone
+  {{- with .Values.odf.noobaaDbStorageClassName }}
+    dbStorageClassName: {{ . }}
+  {{- end }}
+{{- else if not .Values.objectStorage.enable }}
   multiCloudGateway:
     reconcileStrategy: ignore
 {{- end }}
   resources:
+{{- if not .Values.odf.mcgStandalone }}
     mon:
       requests:
         cpu: {{ .Values.odf.mon.requests.cpu | squote }}
@@ -25,6 +35,7 @@ spec:
       requests:
         cpu: {{ .Values.odf.mgr.requests.cpu | squote }}
         memory: {{ .Values.odf.mgr.requests.memory }}
+{{- end }}
 {{- if .Values.objectStorage.enable }}
     noobaa-core:
       requests:
@@ -35,6 +46,7 @@ spec:
         cpu: {{ .Values.odf.noobaadb.requests.cpu | squote }}
         memory: {{ .Values.odf.noobaadb.requests.memory }}
 {{- end }}
+{{- if not .Values.odf.mcgStandalone }}
   storageDeviceSets:
   - name: ocs-deviceset
     config: {}
@@ -61,3 +73,4 @@ spec:
             storage: {{ .Values.odf.osd.pvc.storage }}
       status: {}
     portable: true
+{{- end }}

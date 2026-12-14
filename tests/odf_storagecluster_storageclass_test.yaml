@@ -84,3 +84,48 @@ tests:
       - equal:
           path: spec.resources.noobaa-db.requests.memory
           value: 4Gi
+
+  - it: Should render a NooBaa-only StorageCluster when mcgStandalone is set
+    set:
+      odf:
+        mcgStandalone: true
+    asserts:
+      - equal:
+          path: spec.multiCloudGateway.reconcileStrategy
+          value: standalone
+      - isNull:
+          path: spec.multiCloudGateway.dbStorageClassName
+      - isNull:
+          path: spec.storageDeviceSets
+      - isNull:
+          path: spec.resources.mon
+      - isNull:
+          path: spec.resources.mds
+      - isNull:
+          path: spec.resources.mgr
+      - equal:
+          path: spec.resources.noobaa-core.requests.memory
+          value: 4Gi
+      - equal:
+          path: spec.resources.noobaa-db.requests.memory
+          value: 4Gi
+
+  - it: Should set the NooBaa DB storage class when configured
+    set:
+      odf:
+        mcgStandalone: true
+        noobaaDbStorageClassName: lvms-vg1
+    asserts:
+      - equal:
+          path: spec.multiCloudGateway.dbStorageClassName
+          value: lvms-vg1
+
+  - it: Should fail when mcgStandalone is set with object storage disabled
+    set:
+      odf:
+        mcgStandalone: true
+      objectStorage:
+        enable: false
+    asserts:
+      - failedTemplate:
+          errorMessage: 'odf.mcgStandalone requires objectStorage.enable: true (the standalone MCG provides the object storage)'

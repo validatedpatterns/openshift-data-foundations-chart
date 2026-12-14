@@ -1,3 +1,4 @@
+{{- if not .Values.odf.mcgStandalone -}}
 {{- range $key, $value := .Values.rbac.roles }}
 {{- if $value.createRole }}
 ---
@@ -26,6 +27,7 @@ rules:
     verbs:
 {{- range $value.verbs }}
       - {{ . }}
+{{- end }}
 {{- end }}
 {{- end }}
 {{- end }}

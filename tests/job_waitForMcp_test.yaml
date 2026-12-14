@@ -89,3 +89,11 @@ tests:
     asserts:
       - hasDocuments:
           count: 0
+
+  - it: Should not render the Job in standalone MCG mode
+    set:
+      odf:
+        mcgStandalone: true
+    asserts:
+      - hasDocuments:
+          count: 0

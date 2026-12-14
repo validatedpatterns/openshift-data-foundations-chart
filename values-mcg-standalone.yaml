@@ -1,0 +1,17 @@
+# Example: standalone Multicloud Object Gateway (NooBaa S3 only, no Ceph).
+# Use with: helm template . -f values-mcg-standalone.yaml
+odf:
+  mcgStandalone: true
+  # NooBaa DB (and, by default, the BackingStore pv-pool) volumes land on
+  # this storage class — on SNO typically the LVMS class.
+  noobaaDbStorageClassName: lvms-vg1
+
+  # NooBaa sizing can be lowered for small clusters, e.g.:
+  # noobaacore:
+  #   requests:
+  #     cpu: 500m
+  #     memory: 1Gi
+  # noobaadb:
+  #   requests:
+  #     cpu: 500m
+  #     memory: 1Gi
